@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كافيه بن رضا علوان - الطلبات</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"> كافيه بن رضا علوان</a>
+    <button id="menu-btn" type="button" aria-label="فتح القائمة">☰</button>
+    <nav id="menu"><ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="menu.html">المنيو</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="contant.html">اتصل بنا</a></li>
+    </ul></nav>
+  </header>
+  <main>
+    <h1>الطلبات</h1>
+    <section>
+      <h2>تفاصيل طلبك</h2>
+      <form id="order-form" action="#" method="get">
+        <label for="item">الصنف:</label>
+        <input type="text" id="item" name="item" readonly>
+        <label for="size">الحجم:</label>
+        <input type="text" id="size" name="size" readonly>
+        <label for="price">السعر (دينار):</label>
+        <input type="text" id="price" name="price" readonly>
+        <label for="qty">الكمية:</label>
+        <input type="number" id="qty" name="qty" min="1" value="1">
+        <label for="name">الاسم:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="phone">رقم الهاتف:</label>
+        <input type="tel" id="phone" name="phone" required>
+        <button type="submit">تأكيد الطلب</button>
+        <p id="msg" role="status"></p>
+      </form>
+      <div class="actions"><a class="btn dark" href="menu.html">العودة للمنيو</a></div>
+    </section>
+  </main>
+  <footer><p><small>&copy; 2026 كافيه بن رضا علوان | الكرادة، بغداد | +964 782 794 1159</small></p></footer>
+  <script>
+    var p = new URLSearchParams(location.search);
+    document.getElementById('item').value = p.get('item') || '';
+    document.getElementById('size').value = p.get('size') || '—';
+    document.getElementById('price').value = p.get('price') || '';
+    document.getElementById('order-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var total = (Number(p.get('price')) || 0) * Number(document.getElementById('qty').value);
+      var m = document.getElementById('msg');
+      m.className = 'ok';
+      m.textContent = 'تم استلام طلبك، المجموع: ' + total + ' دينار';
+    });
+  </script>
+  <script src="java/java.js"></script>
+</body>
+</html>
